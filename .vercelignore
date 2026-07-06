@@ -1,0 +1,4 @@
+# Ignore local Node.js development files so Vercel treats this as a purely static website
+package.json
+server.js
+node_modules/
