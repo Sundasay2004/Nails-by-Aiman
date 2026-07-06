@@ -90,7 +90,7 @@ function initProducts() {
 
     products.push({
       id: `wa_${i}`,
-      name: WHATSAPP_NAMES[i - 1] || `WhatsApp Design #${i}`,
+      name: WHATSAPP_NAMES[i - 1] || `Classic Design #${i}`,
       price: randomPrice,
       rating: parseFloat(randomRating),
       image: `images/whatsapp_${i}.jpeg`,
@@ -600,12 +600,9 @@ function closeCheckoutModal() {
         </div>
         
         <div class="form-group">
-          <label for="phoneNumber">WhatsApp Number (For Order Confirmation) *</label>
-          <div class="phone-input-wrapper">
-            <span class="country-code">+92</span>
-            <input type="tel" id="phoneNumber" required pattern="[0-9]{10}" placeholder="3001234567">
-          </div>
-          <small>We'll message you on WhatsApp to confirm your size selection.</small>
+          <label for="emailAddress">Email Address (For Order Confirmation) *</label>
+          <input type="email" id="emailAddress" required placeholder="yourname@example.com">
+          <small>We'll email you to confirm your size selection.</small>
         </div>
         
         <div class="form-group">
@@ -666,7 +663,7 @@ function handlePlaceOrder(e) {
   
   const fName = document.getElementById('firstName').value;
   const lName = document.getElementById('lastName').value;
-  const phone = document.getElementById('phoneNumber').value;
+  const email = document.getElementById('emailAddress').value;
   const address = document.getElementById('shippingAddress').value;
   const city = document.getElementById('citySelect').value;
   
@@ -678,27 +675,28 @@ function handlePlaceOrder(e) {
   // Generate random order tracking ID
   const trackingId = "NBA-" + Math.floor(100000 + Math.random() * 900000);
 
-  // Build WhatsApp Message
-  let msg = `✨ *NEW ORDER - NAILS BY AIMAN* ✨\n\n`;
-  msg += `*Order ID:* ${trackingId}\n`;
-  msg += `*Customer Name:* ${fName} ${lName}\n`;
-  msg += `*WhatsApp Number:* +92 ${phone}\n`;
-  msg += `*Shipping Address:* ${address}, ${city}\n\n`;
-  msg += `*Items Ordered:*\n`;
+  // Build Email Message
+  let msg = `NEW ORDER - NAILS BY AIMAN\r\n\r\n`;
+  msg += `Order ID: ${trackingId}\r\n`;
+  msg += `Customer Name: ${fName} ${lName}\r\n`;
+  msg += `Email Address: ${email}\r\n`;
+  msg += `Shipping Address: ${address}, ${city}\r\n\r\n`;
+  msg += `Items Ordered:\r\n`;
   
   cart.forEach(item => {
-    msg += `• ${item.name} (Qty: ${item.quantity}) - PKR ${item.price * item.quantity}\n`;
+    msg += `• ${item.name} (Qty: ${item.quantity}) - PKR ${item.price * item.quantity}\r\n`;
   });
   
-  msg += `\n*Subtotal:* PKR ${subtotalVal}\n`;
-  msg += `*Shipping Fee:* PKR 250\n`;
-  msg += `*Grand Total:* PKR ${totalVal} (COD)\n\n`;
+  msg += `\r\nSubtotal: PKR ${subtotalVal}\r\n`;
+  msg += `Shipping Fee: PKR 250\r\n`;
+  msg += `Grand Total: PKR ${totalVal} (COD)\r\n\r\n`;
   msg += `Please confirm my order and contact me regarding my custom nail sizes. Thank you!`;
 
-  const whatsappUrl = `https://wa.me/923199316655?text=${encodeURIComponent(msg)}`;
+  const subject = `New Order #${trackingId} - Nails by Aiman`;
+  const mailtoUrl = `mailto:aimanminhas0@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
 
-  // Open WhatsApp in new tab automatically
-  window.open(whatsappUrl, '_blank');
+  // Open Email client
+  window.location.href = mailtoUrl;
 
   // Clear cart
   cart = [];
@@ -723,8 +721,8 @@ function handlePlaceOrder(e) {
           <span>${fName} ${lName}</span>
         </div>
         <div class="success-row">
-          <span>WhatsApp Phone:</span>
-          <span>+92 ${phone}</span>
+          <span>Email Address:</span>
+          <span>${email}</span>
         </div>
         <div class="success-row">
           <span>Shipping City:</span>
@@ -741,13 +739,13 @@ function handlePlaceOrder(e) {
       </div>
       
       <div style="margin-bottom: 24px;">
-        <a href="${whatsappUrl}" target="_blank" class="btn btn-secondary" style="border-color: #25d366; color: #25d366; background: rgba(37, 211, 102, 0.05); border-radius: 30px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; padding: 12px 24px;">
-          <i class="fab fa-whatsapp" style="font-size: 18px;"></i> Click to Message Aiman on WhatsApp
+        <a href="${mailtoUrl}" class="btn btn-secondary" style="border-color: var(--color-primary); color: var(--color-primary); background: rgba(216, 27, 96, 0.05); border-radius: 30px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; padding: 12px 24px;">
+          <i class="fa-solid fa-envelope" style="font-size: 18px;"></i> Click to Email Order Details
         </a>
       </div>
 
       <p style="font-size: 13px; color: var(--color-text-muted); max-width: 440px; margin: 0 auto 30px auto; line-height: 1.5;">
-        If the WhatsApp tab didn't open automatically, please click the button above to send the pre-filled order text message to verify your custom nail sizes (XS, S, M, L) and confirm dispatch.
+        If your email application didn't open automatically, please click the button above to send the pre-filled order details to Aiman to verify your custom nail sizes (XS, S, M, L) and confirm dispatch.
       </p>
 
       <button class="btn btn-primary" onclick="closeCheckoutModal()">Continue Shopping</button>
