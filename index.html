@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Handcrafted, luxury press-on nails and professional nail art in Pakistan by Nails by Aiman. Stunning designs, premium quality, affordable prices.">
+  <title>Nails by Aiman | Premium Handcrafted Press-on Nails</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Decorative Blends -->
+  <div class="blob-bg blob-1"></div>
+  <div class="blob-bg blob-2"></div>
+  <div class="blob-bg blob-3"></div>
+
+  <!-- Header / Navigation -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="#" class="brand">
+        <img src="images/logo.png" alt="Nails by Aiman Logo" class="brand-logo">
+        <span class="brand-text">Nails by Aiman</span>
+      </a>
+      
+      <nav class="navbar">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://www.instagram.com/the.nailedittt?igsh=YW9pOGRrZWhqYXNo" target="_blank" class="insta-icon-btn" aria-label="Visit Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <button class="cart-toggle-btn" id="cartToggleBtn" aria-label="Open Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="hero-tagline">Premium Handcrafted Nails</span>
+      <h1 class="hero-title">Elevate Your Style, <br><span>One Nail at a Time</span></h1>
+      <p class="hero-subtitle">Handcrafted premium press-on nails with salon-grade finish. Custom designs made to fit your vibe, created with love by Aiman.</p>
+      <div class="hero-actions-container">
+        <a href="#shop" class="btn btn-primary">Shop the Collection</a>
+        <a href="https://www.instagram.com/the.nailedittt?igsh=YW9pOGRrZWhqYXNo" target="_blank" class="btn btn-secondary">
+          <i class="fab fa-instagram"></i> Instagram Feed
+        </a>
+      </div>
+    </div>
+    
+    <!-- Floating Image Grid Showcase -->
+    <div class="hero-showcase">
+      <div class="showcase-track align-up">
+        <img src="images/ai_nail_1.png" alt="Luxury Pink Marble Nails">
+        <img src="images/ai_nail_2.png" alt="Chrome Holographic Nails">
+        <img src="images/ai_nail_3.png" alt="Matte Black Lace Nails">
+      </div>
+      <div class="showcase-track align-down">
+        <img src="images/ai_nail_4.png" alt="Autumn Glossy Red Nails">
+        <img src="images/ai_nail_5.png" alt="French Tips Neon Nails">
+        <img src="images/ai_nail_6.png" alt="Lavender Gradient Nails">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="feature-card">
+      <i class="fa-solid fa-gem"></i>
+      <h3>Premium Quality</h3>
+      <p>Reinforced builder gel overlay for lasting durability and a beautiful glass-like shine.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+      <h3>100% Handcrafted</h3>
+      <p>Custom painted and designed individually to match your unique aesthetics.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fa-solid fa-bolt"></i>
+      <h3>Reusable & Fast</h3>
+      <p>Apply in 10 minutes, wear for up to 3 weeks, and reuse them whenever you want.</p>
+    </div>
+  </section>
+
+  <!-- Main Shop / Catalog Section -->
+  <section class="shop-section" id="shop">
+    <div class="section-header">
+      <span class="sub-title">Explore Catalog</span>
+      <h2 class="main-title">Handcrafted Press-Ons</h2>
+      <p class="section-desc">Browse through our collection. Each set is custom sized and comes with a full prep kit.</p>
+    </div>
+
+    <!-- Filters & Search Toolbar -->
+    <div class="shop-toolbar">
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search designs (e.g. Chrome, French, Marble)...">
+      </div>
+      
+      <div class="filters-container" id="filterTagsContainer">
+        <!-- Javascript will inject filter buttons here dynamically -->
+      </div>
+
+      <div class="sort-wrapper">
+        <label for="sortBySelect"><i class="fa-solid fa-arrow-down-wide-short"></i> Sort By:</label>
+        <select id="sortBySelect">
+          <option value="default">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Active Filters Display -->
+    <div class="active-filters-info" id="activeFiltersInfo" style="display: none;">
+      <span class="results-count" id="resultsCount">Showing 38 items</span>
+      <button class="clear-filters-btn" id="clearFiltersBtn">Reset Filters</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+      <!-- Loaded dynamically via JavaScript to ensure price randomization is preserved & stable -->
+      <div class="grid-skeleton-loader">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram & Social Reviews Section -->
+  <section class="reviews-section" id="reviews">
+    <div class="section-header">
+      <span class="sub-title"><i class="fab fa-instagram"></i> Instagram Social Proof</span>
+      <h2 class="main-title">Client Love & Feedback</h2>
+      <p class="section-desc">Real reviews and ratings from our Instagram community. Follow <a href="https://www.instagram.com/the.nailedittt?igsh=YW9pOGRrZWhqYXNo" target="_blank">@the.nailedittt</a> for daily updates and order slots!</p>
+    </div>
+
+    <!-- Review Grid -->
+    <div class="reviews-grid" id="reviewsGrid">
+      <!-- Injected dynamically via JS for premium layouts -->
+    </div>
+
+    <!-- Instagram CTA Banner -->
+    <div class="insta-cta-banner">
+      <div class="cta-overlay-content">
+        <i class="fab fa-instagram cta-insta-icon"></i>
+        <h3>Join the Community on Instagram</h3>
+        <p>DM us for customized size requests, special designs, and live updates on slot openings.</p>
+        <a href="https://www.instagram.com/the.nailedittt?igsh=YW9pOGRrZWhqYXNo" target="_blank" class="btn btn-primary cta-btn">
+          Follow @the.nailedittt <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section" id="faq">
+    <div class="section-header">
+      <span class="sub-title">FAQ</span>
+      <h2 class="main-title">Frequently Asked Questions</h2>
+    </div>
+    
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-question">How do I find my nail size? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer">
+          <p>We provide a size guide image inside each product layout. You can measure the width of your nail beds in millimeters using a tape measure, or purchase a sizing kit from us first for a perfect fit. Standard sizes are XS, S, M, and L.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What comes in the nail application kit? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer">
+          <p>Every set of Nails by Aiman press-ons includes a full application prep kit: nail glue, a buffer, a mini file, a cuticle pusher, prep wipes, and adhesive tabs for temporary wear.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How long do these press-on nails stay on? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer">
+          <p>With nail glue and proper prep, they will stay on for 2-3 weeks. If you use the adhesive tabs, they are perfect for temporary wear (1-3 days) and allow easy removal and maximum reusability.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I request a custom design? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer">
+          <p>Yes, absolutely! We love custom requests. Just head to our Instagram page <a href="https://www.instagram.com/the.nailedittt?igsh=YW9pOGRrZWhqYXNo" target="_blank">@the.nailedittt</a> and send us a direct message with your design references and nail sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shopping Cart Side Drawer -->
+  <div class="cart-drawer-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h2>Your Cart (<span id="cartCountHeader">0</span>)</h2>
+      <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close Cart">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <div class="cart-items-container" id="cartItemsContainer">
+      <!-- Injected via JavaScript -->
+      <div class="empty-cart-state">
+        <i class="fa-solid fa-bag-shopping empty-icon"></i>
+        <p>Your shopping cart is empty</p>
+        <a href="#shop" class="btn btn-primary" id="startShoppingBtn">Start Shopping</a>
+      </div>
+    </div>
+    
+    <div class="cart-drawer-footer" id="cartDrawerFooter" style="display: none;">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">PKR 0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Shipping Delivery</span>
+        <span class="shipping-cost">PKR 250</span>
+      </div>
+      <div class="cart-summary-row total-row">
+        <span>Total</span>
+        <span id="cartTotal">PKR 0</span>
+      </div>
+      <button class="btn btn-primary checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal (Simulated dialog) -->
+  <div class="checkout-modal-overlay" id="checkoutModal">
+    <div class="checkout-modal-card">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Checkout">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <div class="modal-body" id="checkoutModalBody">
+        <div class="checkout-steps">
+          <div class="step-badge active">1</div>
+          <div class="step-line"></div>
+          <div class="step-badge">2</div>
+        </div>
+        
+        <h2>Shipping Details</h2>
+        <p class="subtitle">Complete your order of <strong id="checkoutItemsCount">0 items</strong></p>
+        
+        <form class="checkout-form" id="checkoutForm">
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" required placeholder="Aiman">
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" required placeholder="Khan">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="phoneNumber">WhatsApp Number (For Order Confirmation) *</label>
+            <div class="phone-input-wrapper">
+              <span class="country-code">+92</span>
+              <input type="tel" id="phoneNumber" required pattern="[0-9]{10}" placeholder="3001234567">
+            </div>
+            <small>We'll message you on WhatsApp to confirm your size selection.</small>
+          </div>
+          
+          <div class="form-group">
+            <label for="shippingAddress">Delivery Address *</label>
+            <input type="text" id="shippingAddress" required placeholder="House No, Street, Area...">
+          </div>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="citySelect">City *</label>
+              <select id="citySelect" required>
+                <option value="" disabled selected>Select your city</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Rawalpindi">Rawalpindi</option>
+                <option value="Faisalabad">Faisalabad</option>
+                <option value="Multan">Multan</option>
+                <option value="Peshawar">Peshawar</option>
+                <option value="Quetta">Quetta</option>
+                <option value="Sialkot">Sialkot</option>
+                <option value="Gujranwala">Gujranwala</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method</label>
+              <input type="text" id="paymentMethod" readonly value="Cash on Delivery (COD)">
+            </div>
+          </div>
+          
+          <div class="order-summary-box">
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span id="modalSubtotal">PKR 0</span>
+            </div>
+            <div class="summary-line">
+              <span>Shipping Fee</span>
+              <span>PKR 250</span>
+            </div>
+            <div class="summary-line total">
+              <span>Grand Total</span>
+              <span id="modalTotal">PKR 0</span>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn btn-primary place-order-btn" id="placeOrderBtn">
+            Confirm Order (COD) <i class="fa-solid fa-circle-check"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-col brand-col">
+        <a href="#" class="footer-brand">
+          <img src="images/logo.png" alt="Nails by Aiman Logo" class="brand-logo">
+          <span>Nails by Aiman</span>
+        </a>
+        <p>Providing high-end handcrafted press-on nails that look and feel like salon acrylics. Hand-painted with premium products for clients across Pakistan.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/the.nailedittt?igsh=YW9pOGRrZWhqYXNo" target="_blank" aria-label="Follow us on Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" aria-label="WhatsApp Us">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-col links-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#shop">Shop Catalog</a></li>
+          <li><a href="#reviews">Client Reviews</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col info-col">
+        <h3>Contact & Ordering</h3>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> Pakistan (Shipping Nationwide)</li>
+          <li><i class="fab fa-instagram"></i> <a href="https://www.instagram.com/the.nailedittt?igsh=YW9pOGRrZWhqYXNo" target="_blank">@the.nailedittt</a></li>
+          <li><i class="fa-solid fa-clock"></i> Response time: Under 1 hour</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Nails by Aiman. All rights reserved. Handcrafted by Aiman.</p>
+    </div>
+  </footer>
+
+  <!-- Notification Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js?v=2"></script>
+</body>
+</html>
